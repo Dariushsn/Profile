@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Darisuh Sn</title>
+<meta name="description" content="My personal page: about me, YouTube, Instagram and Steam.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=VT323&family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+
+
+<style>
+  /* ==========================================================
+     تنظیمات ظاهر (CSS) — این‌ها را راحت عوض کن
+     ========================================================== */
+  :root {
+    --accent: #7ee8c9;                  /* رنگ جزئیات ترمینالی */
+    --font-body: "JetBrains Mono", "Vazirmatn", ui-monospace, Menlo, Consolas, monospace;
+    --font-head: "VT323", "JetBrains Mono", "Vazirmatn", ui-monospace, monospace;
+    --panel-blur: 2px;                 /* شدت بلور پنل‌ها */
+    --panel-tint: rgba(0, 0, 0, .30);   /* تیرگی پشت پنل‌ها (آخرین عدد: 0 تا 1) */
+
+    --vignette-blur: 140px;             /* نرمی حاشیه‌ی سیاه دور صحنه */
+    --vignette-spread: 40px;            /* ضخامت حاشیه‌ی سیاه؛ 0 = بدون حاشیه */
+    --bottom-fade: 24%;                 /* ارتفاع محو شدن پایین صحنه به صفحه‌ی سیاه */
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: #000;
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+  /* ================= Stage: background + panels scroll together ================= */
+  .stage {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    overflow: hidden;
+    background: #000;
+  }
+
+  /* ---- Background ---- */
+  .bg { position: absolute; inset: 0; }
+  .bg canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+  .stage::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; box-shadow: inset 0 0 var(--vignette-blur) var(--vignette-spread) #000; }
+  .stage::after  { content: ""; position: absolute; inset: auto 0 0 0; height: var(--bottom-fade); z-index: 1; pointer-events: none; background: linear-gradient(to bottom, transparent, #000); }
+
+  .layout {
+    position: relative; z-index: 2;
+    width: min(1380px, 100% - 3rem);
+    min-height: inherit;
+    margin-inline: auto;
+    padding: 12vh 0 9vh;
+    display: grid;
+    grid-template-columns: minmax(300px, 480px) 1fr;
+    grid-template-rows: auto 1fr;
+    gap: 1.5rem 2rem;
+  }
+
+  /* ================= Simple blur panels ================= */
+  .panel {
+    background: var(--panel-tint);
+    -webkit-backdrop-filter: blur(var(--panel-blur));
+    backdrop-filter: blur(var(--panel-blur));
+    border-radius: 6px; border: 1px solid rgba(255, 255, 255, .2); position: relative;
+  }
+
+  .profile { grid-column: 1; grid-row: 1; display: flex; align-items: center; gap: 1.4rem; padding: 1.4rem 1.6rem; }
+  .pic {
+    flex: none; width: var(--pic, 138px); height: var(--pic, 138px); border-radius: 50%;
+    background: #222 url("imag/profile.png") center / cover no-repeat;   /* عکس: imag/profile.png */
+  }
+  .who h1 { margin: 0; font: 400 clamp(2.5rem, 5vw, 3.5rem)/1.1 var(--font-head); text-shadow: 0 0 10px rgba(255, 255, 255, .25); }
+  .who p { margin: .3rem 0 0; opacity: .9; }
+
+  .links { grid-column: 1; grid-row: 2; align-self: start; display: flex; flex-direction: column; gap: .8rem; width: min(300px, 100%); }
+  .btn {
+    display: flex; align-items: center; gap: .9rem; padding: .5rem;
+    border-radius: 6px;
+    transition: transform .2s ease, background-color .2s ease;
+  }
+  .btn:hover, .btn:focus-visible { transform: translateY(-3px); background-color: rgba(255, 255, 255, .14); }
+  .ico { flex: none; width: 52px; height: 52px; border-radius: 8px; display: grid; place-items: center; }
+  .ico svg { width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .yt .ico { background: #FF1A1A; }
+  .ig .ico { background: #A81CFF; }
+  .st .ico { background: #1E1B22; }
+  .btn .t { flex: 1; text-align: center; font: 400 1.75rem/1.2 var(--font-head); padding-inline-end: 52px; }
+
+  .about { grid-column: 2; grid-row: 2; align-self: end; justify-self: end; width: min(680px, 100%); min-height: 360px; padding: 1.5rem 1.8rem 2rem; }
+  .about h2 { margin: 0 0 .8rem; font: 400 2rem/1.2 var(--font-head); }
+  .about p { margin: 0 0 1rem; }
+
+  /* ================= Entrance animations ================= */
+  @media (prefers-reduced-motion: no-preference) {
+    .panel { animation: rise .7s cubic-bezier(.2, .8, .2, 1) both; }
+    .profile { animation-delay: .05s; }
+    .links .panel:nth-child(1) { animation-delay: .2s; }
+    .links .panel:nth-child(2) { animation-delay: .3s; }
+    .links .panel:nth-child(3) { animation-delay: .4s; }
+    .about { animation-delay: .35s; }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+
+  @media (max-width: 860px) {
+    .layout { grid-template-columns: 1fr; grid-template-rows: auto; padding: 6vh 0 12vh; }
+    .profile, .links, .about { grid-column: 1; grid-row: auto; }
+    .links { width: 100%; }
+    .about { justify-self: stretch; min-height: 0; }
+    .pic { width: min(var(--pic, 138px), 104px); height: min(var(--pic, 138px), 104px); }
+  }
+
+  /* ---- جای و اندازه‌ی کادر «درباره من» (فقط در صفحه‌ی عریض) ---- */
+  @media (min-width: 861px) {
+    .about { translate: 228px -28px; width: 811px; height: 230px; min-height: 230px; }
+  }
+
+  /* ---- آیکون‌ها از پوشه‌ی imag ---- */
+  .ico img { display: none; }
+  .ico.has-img { background: none; }
+  .ico.has-img img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: inherit; }
+  .ico.has-img svg { display: none; }
+
+  /* ================= تم ASCII / ترمینال ================= */
+  ::selection { background: var(--accent); color: #000; }
+  body { text-shadow: 0 0 6px rgba(255, 255, 255, .12); }
+  .bg::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0 2px, rgba(0, 0, 0, .22) 2px 3px); } /* خطوط اسکن */
+
+  .panel[data-title]::before {
+    content: "┤ " attr(data-title) " ├";
+    position: absolute; top: -.75em; left: 1.1rem; z-index: 1; padding: 0 .35em;
+    font: 400 1.15rem/1.2 var(--font-head); color: var(--accent); background: rgba(0, 0, 0, .85);
+  }
+  .who::before { content: "$ whoami"; display: block; font: 400 1.15rem/1.2 var(--font-head); color: var(--accent); opacity: .85; }
+  #o-tagline::before { content: "> "; color: var(--accent); }
+  #o-tagline::after { content: "█"; margin-inline-start: .2em; color: var(--accent); }
+  .about h2::before { content: "# "; color: var(--accent); }
+  .btn .t::before { content: "[ "; opacity: .5; }
+  .btn .t::after { content: " ]"; opacity: .5; }
+  .btn:hover .t::before, .btn:focus-visible .t::before { content: "> "; color: var(--accent); opacity: 1; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes blink { 50% { opacity: 0; } }
+    #o-tagline::after, .status .dot { animation: blink 1.1s steps(1) infinite; }
+  }
+
+  /* ---- نوار وضعیت: آنلاین، پینگ، ساعت ---- */
+  .status {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; pointer-events: none;
+    display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.6rem; padding: .7rem 1rem;
+    font: 400 .78rem/1.4 var(--font-body); letter-spacing: .04em; opacity: .7;
+  }
+  .status .dot { display: inline-block; width: .55em; height: .55em; margin-inline-end: .4em; border-radius: 50%; background: #4ade80; }
+  .status.off .dot { background: #f87171; }
+</style>
+</head>
+<body>
+
+<main class="stage" id="stage">
+
+  <!-- Background -->
+  <div class="bg" aria-hidden="true">
+    <canvas id="bg-canvas"></canvas>
+  </div>
+
+  <div class="layout">
+
+    <section class="panel profile" data-title="profile.sys">
+      <div class="pic" role="img" aria-label="Profile picture"></div>
+      <div class="who">
+        <h1 id="o-name" dir="auto">Darisuh Sn</h1>
+        <p id="o-tagline" dir="auto">Beginner video editor &amp; vibe coder, gamer.</p>
+      </div>
+    </section>
+
+    <nav class="links" aria-label="Social links">
+      <a class="panel btn yt" href="https://www.youtube.com/@dariiushsn" target="_blank" rel="noopener">
+        <span class="ico"><img data-icon="youtube" alt=""><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7.5v9l7.5-4.5z" fill="#fff" stroke="none"/></svg></span>
+        <span class="t">YouTube</span>
+      </a>
+      <a class="panel btn ig" href="https://www.instagram.com/dariiush.sn/" target="_blank" rel="noopener">
+        <span class="ico"><img data-icon="instagram" alt=""><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="16.8" cy="7.2" r=".6"/></svg></span>
+        <span class="t">Instagram</span>
+      </a>
+      <a class="panel btn st" href="https://steamcommunity.com/profiles/76561199086669436/" target="_blank" rel="noopener">
+        <span class="ico"><img data-icon="steam" alt=""><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="15" cy="9" r="3.6"/><circle cx="8" cy="16" r="2.4"/><path d="M10.3 15l2.4-3.4"/></svg></span>
+        <span class="t">Steam</span>
+      </a>
+    </nav>
+
+    <section class="panel about" aria-labelledby="about-t" data-title="about_me.txt">
+      <h2 id="about-t" dir="auto">About me:</h2>
+      <div id="o-about"><p dir="auto">Just a miserable guy in the Middle East with terrible internet, who spends his days gaming and editing videos.</p>
+      </div>
+    </section>
+
+  </div>
+  <div class="status">
+    <span><i class="dot"></i><span id="net">connecting</span></span>
+    <span>ping: <b id="ping">--</b>ms</span>
+    <span id="clock">00:00:00</span>
+  </div>
+</main>
+
+<script>
+  /* ==========================================================
+     تنظیمات پس‌زمینه — این‌ها را عوض کن
+     ========================================================== */
+  const CONFIG = {
+    // زوم: 1 = تصویر کل صحنه را می‌پوشاند (cover)
+    //      کمتر از 1 = زوم‌اوت (مثلاً 0.6)    بیشتر از 1 = زوم‌این (مثلاً 1.3)
+    ZOOM: 1,
+
+    // جابه‌جایی تصویر. واحد: نسبتی از عرض/ارتفاع خود تصویر
+    // OFFSET_X: مثبت = به راست، منفی = به چپ     (مثلاً 0.1 یعنی ۱۰٪ به راست)
+    // OFFSET_Y: مثبت = به پایین، منفی = به بالا
+    OFFSET_X: 0,
+    OFFSET_Y: 0,
+
+    // آیکون‌های دکمه‌ها: پوشه و پسوندهایی که امتحان می‌شود (youtube / instagram / steam)
+    ICON_DIR: "imag",
+    ICON_EXTS: ["png", "svg", "webp", "jpg", "jpeg"],
+
+    // پینگ نوار پایین: آدرسی که تست می‌شود و فاصله‌ی تست‌ها (ثانیه)
+    PING_URL: "https://www.cloudflare.com/cdn-cgi/trace",
+    PING_EVERY: 30,
+
+    // کاراکترها
+    base: ["0", "1"],   // کاراکترهای عادی
+    hover: ["s", "n"],  // کاراکترهای زیر ماوس
+    fontPx: 0,          // اندازه‌ی کاراکتر (پیکسل)؛ ۰ یعنی خودکار
+
+    // اثر ماوس
+    lift: 0.3,          // روشن‌تر شدن کاراکترهای زیر ماوس (۰ = هیچ، ۱ = سفید)
+    pop: 0.15,          // چقدر زیر ماوس کمی بزرگ‌تر شوند
+    radius: 80,         // شعاع اثر ماوس (پیکسل)
+    trail: 0.94,        // نزدیک‌تر به ۱ = ردِ ماوس ماندگارتر
+    sceneFps: 15        // سرعت به‌روزرسانی خودِ صحنه
+  };
+
+(() => {
+  /* ===== کتابخانه‌ی کوچک (جایگزین kit.js) ===== */
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const KEYS = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  function hash(ix, iy, seed) {
+    let h = Math.imul(ix, 374761393) ^ Math.imul(iy, 668265263) ^ Math.imul(seed + 1, 1274126177);
+    h = Math.imul(h ^ (h >>> 13), 1274126177);
+    h ^= h >>> 16;
+    return (h >>> 0) / 4294967295;
+  }
+  const noise2 = (x, y, seed = 0) => {
+    const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy;
+    const u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy);
+    return lerp(lerp(hash(ix, iy, seed), hash(ix + 1, iy, seed), u), lerp(hash(ix, iy + 1, seed), hash(ix + 1, iy + 1, seed), u), v);
+  };
+  const fbm = (x, y, oct = 4, seed = 0) => {
+    let s = 0, a = 0.5, n = 0, f = 1;
+    for (let i = 0; i < oct; i++) { s += a * noise2(x * f, y * f, seed + i * 7); n += a; a *= 0.5; f *= 2; }
+    return s / n;
+  };
+
+  /* ===== صحنه‌ی برج دریایی ===== */
+const W = 192, H = 108;
+const HX = new Map();
+const hex = (h) => { let v = HX.get(h); if (!v) { v = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); HX.set(h, v); } return v; };
+const mix = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)];
+const ramp = (stops, t) => {
+  t = clamp(t);
+  for (let i = 1; i < stops.length; i++) if (t <= stops[i][0]) return mix(hex(stops[i - 1][1]), hex(stops[i][1]), (t - stops[i - 1][0]) / (stops[i][0] - stops[i - 1][0] || 1));
+  return hex(stops[stops.length - 1][1]);
+};
+const toHex = (c) => "#" + c.map((v) => Math.round(clamp(v, 0, 255)).toString(16).padStart(2, "0")).join("");
+function buildPalette(anchors) {
+  const pal = [];
+  for (const a of anchors) {
+    const n = a[a.length - 1], cs = a.slice(0, -1).map(hex);
+    for (let i = 0; i < n; i++) { const t = (i / Math.max(1, n - 1)) * (cs.length - 1), k = Math.min(cs.length - 2, Math.floor(t)); pal.push(cs.length === 1 ? cs[0] : mix(cs[k], cs[k + 1], t - k)); }
+  }
+  return pal;
+}
+const LEVELS = "▁▂▃▄▅▆▇█";
+function makeCanvas() {
+  const rgb = new Float32Array(W * H * 3), layer = new Uint8Array(W * H);
+  const put = (x, y, c, L) => { x = Math.round(x); y = Math.round(y); if (x < 0 || y < 0 || x >= W || y >= H) return; const i = y * W + x; rgb[i * 3] = c[0]; rgb[i * 3 + 1] = c[1]; rgb[i * 3 + 2] = c[2]; layer[i] = L; };
+  return { rgb, layer, put };
+}
+function makeFrame(rgb, layer, PAL) {
+  const out = new Float32Array(W * H * 3), cache = new Map();
+  const LUM = PAL.map((c) => (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255);
+  const nearest = (r, g, b) => {
+    const k = ((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3);
+    let hit = cache.get(k);
+    if (hit !== undefined) return hit;
+    let best = 0, bd = 1e9;
+    for (let i = 0; i < PAL.length; i++) { const p = PAL[i], d = (p[0] - r) ** 2 * 0.3 + (p[1] - g) ** 2 * 0.59 + (p[2] - b) ** 2 * 0.11; if (d < bd) { bd = d; best = i; } }
+    cache.set(k, best);
+    return best;
+  };
+  const add = (x, y, c, a, upTo = 255) => {
+    x = Math.round(x); y = Math.round(y);
+    if (x < 0 || y < 0 || x >= W || y >= H) return;
+    const i = y * W + x;
+    if (layer[i] > upTo) return;
+    out[i * 3] = lerp(out[i * 3], c[0], a); out[i * 3 + 1] = lerp(out[i * 3 + 1], c[1], a); out[i * 3 + 2] = lerp(out[i * 3 + 2], c[2], a);
+  };
+  const begin = () => out.set(rgb);
+  const finish = () => {
+    const text = [], color = [];
+    for (let y = 0; y < H; y++) {
+      let tr = "", cr = "";
+      for (let x = 0; x < W; x++) {
+        const i = (y * W + x) * 3, r = clamp(out[i], 0, 255), g = clamp(out[i + 1], 0, 255), b = clamp(out[i + 2], 0, 255);
+        const k = nearest(r, g, b), Y = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+        const lv = Y > 0.86 ? 7 : clamp(Math.round(5 + (Y - LUM[k]) * 12), 3, 6);
+        tr += LEVELS[lv]; cr += KEYS[k];
+      }
+      text.push(tr); color.push(cr);
+    }
+    return { text: text.join("\n"), color: color.join("\n") };
+  };
+  return { out, add, begin, finish };
+}
+
+const ANCHORS = [
+  ["#0c1430", "#16224a", "#22325e", "#2e4272", "#3c5484", "#4a6898", "#5a7aa8", "#7a96c0", 13],
+  ["#fffbe8", "#fff0b8", "#ffe08a", "#f8c868", 4],
+  ["#c8d4f0", "#e8eeff", 2],
+  ["#0a0e1a", "#141a2a", "#1e2638", "#2a3448", "#3a4660", 6],
+  ["#16242a", "#22343a", 2],
+  ["#6a7898", "#8a98b8", "#aab6d0", "#c8d2e6", 5],
+  ["#5a2232", "#7a3040", 2],
+  ["#0a1428", "#0e1a36", "#14244a", "#1a2c52", "#24396a", 6],
+  ["#3a5488", "#5a72a4", "#8aa0c8", 3],
+  ["#a8b8d8", "#d0dcf0", 2],
+  ["#ffb860", "#e89048", 2],
+  ["#1c2a50", "#2a3a66", "#3a4c7a", 3],
+  ["#8a8a7a", "#b8b090", "#e0d4a0", 3],
+];
+const PAL = buildPalette(ANCHORS);
+
+const SKY = 0, FAR = 1, SEA = 2, CLIFF = 3, TOWER = 4;
+const HOR = 70, LX = 150, LY = 16;
+
+function create() {
+  const { rgb, layer, put } = makeCanvas();
+  for (let y = 0; y < HOR; y++) for (let x = 0; x < W; x++) {
+    const c = ramp([[0, "#16224a"], [0.3, "#22325e"], [0.55, "#2e4272"], [0.75, "#3c5484"], [0.9, "#5a7aa8"], [1, "#7a96c0"]], y / HOR);
+    put(x, y, c, SKY);
+  }
+  let s = 7;
+  const r = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+  for (let i = 0; i < 120; i++) {
+    const x = Math.floor(r() * W), y = Math.floor(Math.pow(r(), 1.4) * (HOR - 14)), big = r() > 0.85;
+    put(x, y, big ? hex("#e8eeff") : hex("#c8d4f0"), SKY);
+    if (big) { put(x + 1, y, hex("#8aa0c8"), SKY); put(x - 1, y, hex("#8aa0c8"), SKY); put(x, y - 1, hex("#8aa0c8"), SKY); put(x, y + 1, hex("#8aa0c8"), SKY); }
+  }
+  const far = (x) => HOR - 7 * clamp(1 - x / 70) - 2 * fbm(x / 8, 2, 3, 3) * clamp(1 - x / 80);
+  for (let x = 0; x < 80; x++) for (let y = Math.floor(far(x)); y < HOR; y++) put(x, y, hex("#2a3a66"), FAR);
+  for (let y = HOR; y < H; y++) for (let x = 0; x < W; x++) {
+    const k = (y - HOR) / (H - HOR);
+    put(x, y, ramp([[0, "#5a7aa8"], [0.15, "#3c5484"], [0.5, "#2e4272"], [1, "#22325e"]], k), SEA);
+  }
+  const topY = (x) => 52 - (x - 104) * 0.02 + 1.5 * fbm(x / 6, 1, 3, 17);
+  const faceX = (y) => 104 - (y - 52) * 0.35 + 5 * (fbm(y / 4, 3, 3, 19) - 0.5) - (y > 84 ? (y - 84) * 1.2 : 0);
+  for (let y = 46; y < H; y++) for (let x = 60; x < W; x++) {
+    if (y < topY(x) || x < faceX(y)) continue;
+    const strata = Math.sin(y * 0.9 + x * 0.15 + fbm(x / 8, y / 8, 2, 5) * 4), n = fbm(x / 5, y / 5, 3, 23);
+    let c = n > 0.6 ? hex("#141a2a") : strata > 0.7 ? hex("#141a2a") : hex("#0a0e1a");
+    if (y < topY(x) + 2) c = hex("#16242a");
+    if (x < faceX(y) + 1) c = hex("#1e2638");
+    put(x, y, c, CLIFF);
+  }
+  for (let y = LY + 6; y <= 54; y++) {
+    const hw = 3.2 + (y - LY - 6) * 0.075, band = (y > 30 && y < 34) || (y > 42 && y < 46);
+    for (let x = Math.round(LX - hw); x <= Math.round(LX + hw); x++) {
+      const lit = clamp(0.75 - (x - LX + hw) / (2 * hw) * 0.6);
+      put(x, y, band ? mix(hex("#5a2232"), hex("#7a3040"), lit) : mix(hex("#6a7898"), hex("#aab6d0"), lit), TOWER);
+    }
+  }
+  for (let x = LX - 6; x <= LX + 6; x++) { put(x, LY + 5, hex("#0a0e1a"), TOWER); put(x, LY + 4, (x - LX) % 2 ? hex("#0a0e1a") : hex("#1e2638"), TOWER); }
+  for (let y = LY - 3; y <= LY + 3; y++) for (let x = LX - 4; x <= LX + 4; x++) put(x, y, Math.abs(x - LX) === 4 || Math.abs(x - LX) === 2 ? hex("#141a2a") : hex("#fff0b8"), TOWER);
+  for (let y = LY - 7; y <= LY - 4; y++) { const hw = (y - (LY - 8)) * 1.3; for (let x = Math.round(LX - hw); x <= Math.round(LX + hw); x++) put(x, y, hex("#0a0e1a"), TOWER); }
+  put(LX, LY - 8, hex("#0a0e1a"), TOWER); put(LX, LY - 9, hex("#0a0e1a"), TOWER);
+  for (let y = 46; y <= 54; y++) for (let x = 162; x <= 184; x++) put(x, y, mix(hex("#6a7898"), hex("#8a98b8"), x < 170 ? 0.6 : 0.2), TOWER);
+  for (let y = 40; y <= 45; y++) for (let x = 160 + (y - 40); x <= 186 - (y - 40) * 0.2; x++) put(x, y, hex("#0a0e1a"), TOWER);
+  for (let y = 36; y <= 41; y++) { put(180, y, hex("#141a2a"), TOWER); put(181, y, hex("#141a2a"), TOWER); }
+  const windows = [[166, 48], [176, 48]];
+
+  const F = makeFrame(rgb, layer, PAL);
+  const { add, out } = F;
+  const clouds = [[0.15, 0.35, 12, 3, 0.9], [0.6, 0.42, 22, 2.5, 0.6], [0.9, 0.3, 6, 2, 1.2], [0.35, 0.28, 34, 2, 0.8], [0.8, 0.5, 44, 3, 0.5]];
+  const ripples = Array.from({ length: 26 }, (_, i) => ({ u: ((i * 61) % 89) / 89, ph: ((i * 29) % 41) / 41 }));
+  const CL = hex("#2a3a66"), CL2 = hex("#3a4c7a"), INK = hex("#0a0e1a"), WARM = hex("#ffb860"), BEAM = hex("#fff0b8");
+
+  return (t) => {
+    F.begin();
+    for (const [u, len, v, th, sp] of clouds) {
+      const L = len * W, cx = ((((u * W + t * sp * 1.5) % (W + L)) + W + L) % (W + L)) - L / 2;
+      for (let y = Math.floor(v - th * 3); y <= v + th * 3; y++) for (let x = Math.max(0, Math.floor(cx - L / 2)); x < Math.min(W, cx + L / 2); x++) {
+        const along = 1 - Math.abs((x - cx) / (L / 2)), n = noise2(x / 7, y / 3 + v, 4);
+        const a = clamp(along * 2.5) * clamp(1.2 - Math.abs(y - v - (n - 0.5) * 3) / (th * (0.6 + along)));
+        if (a > 0.05) add(x, y, y < v ? CL2 : CL, a * 0.9, SKY);
+      }
+    }
+    const sx = Math.round(lerp(-40, 120, ((t + 26) % 64) / 64)), sy = HOR - 1;
+    for (let x = -13; x <= 13; x++) { add(sx + x, sy, INK, 1, SEA); if (Math.abs(x) < 12) add(sx + x, sy - 1, INK, 1, SEA); }
+    for (let x = -4; x <= 6; x++) for (let y = 2; y <= 4; y++) add(sx + x, sy - y, INK, 1, SEA);
+    for (let y = 5; y <= 9; y++) add(sx + 3, sy - y, INK, 1, SEA);
+    for (let y = 2; y <= 8; y++) add(sx - 9, sy - y, INK, 1, SEA);
+    add(sx + 4, sy - 7, INK, 1, SEA); add(sx + 2, sy - 6, INK, 1, SEA);
+    for (const px of [-8, -5, -2, 1, 4, 7, 10]) add(sx + px, sy - 1, WARM, 0.9, SEA);
+    add(sx - 9, sy - 9, hex("#ffe08a"), 1, SEA);
+    for (const rp of ripples) {
+      const p = (rp.ph + t * 0.03) % 1, y = Math.round(HOR + 2 + (H - HOR - 3) * Math.pow(p, 1.4));
+      const len = 3 + 16 * p, x0 = rp.u * (W + 20) - 10;
+      for (let x = Math.round(x0 - len / 2); x < x0 + len / 2; x++) { add(x, y, hex("#8aa0c8"), 0.55, SEA); add(x, y + 1, hex("#1a2c52"), 0.5, SEA); }
+    }
+    for (let y = HOR + 6; y < H; y++) {
+      let fx = -1;
+      for (let x = 60; x < W; x++) if (layer[y * W + x] === CLIFF) { fx = x; break; }
+      if (fx < 0) continue;
+      const p = (t * 0.6 + y * 0.07) % 1, reach = Math.round(2 + p * 8);
+      for (let x = fx - reach; x < fx; x++) add(x, y, hex("#a8b8d8"), (1 - p) * 0.75 * (x === fx - reach ? 1 : 0.5), SEA);
+    }
+    windows.forEach(([x, y], i) => {
+      const f = 0.85 + 0.15 * Math.sin(t * 5.3 + i * 2) * Math.sin(t * 1.7 + i);
+      for (let yy = y; yy < y + 3; yy++) for (let xx = x; xx < x + 3; xx++) add(xx, yy, mix(hex("#e89048"), hex("#ffb860"), f), 1);
+    });
+    const th = t * 0.8, cs = Math.cos(th), sn = Math.sin(th), dir = cs >= 0 ? 1 : -1, L = 8 + 150 * Math.abs(cs);
+    for (let dx = 4; dx < L; dx++) {
+      const x = LX + dir * dx, hh = 1.5 + dx * 0.19, k = Math.pow(1 - dx / L, 0.6) * (0.45 + 0.35 * Math.abs(cs));
+      if (x < 0 || x >= W) break;
+      for (let y = Math.floor(LY - hh); y <= Math.ceil(LY + hh); y++) {
+        const e = 1 - Math.abs(y - LY) / hh;
+        if (e > 0) { const i = y * W + Math.round(x); if (layer[i] !== TOWER) add(x, y, BEAM, k * Math.min(1, e * 1.6)); }
+      }
+    }
+    const fr = 3 + 7 * clamp(sn), fa = 0.3 + 0.55 * clamp(sn);
+    for (let y = LY - 12; y <= LY + 12; y++) for (let x = LX - 14; x <= LX + 14; x++) {
+      const d = Math.hypot(x - LX, y - LY);
+      if (d < fr + 4) add(x, y, BEAM, clamp(1 - d / (fr + 4)) * fa);
+    }
+    for (let y = LY - 2; y <= LY + 2; y++) for (let x = LX - 2; x <= LX + 2; x++) add(x, y, hex("#fffbe8"), 1);
+    return F.finish();
+  };
+}
+
+  /* ===== نمایش روی canvas ===== */
+  const stage = document.getElementById("stage");
+  const canvas = document.getElementById("bg-canvas");
+  const ctx = canvas.getContext("2d", { alpha: false });
+  const frame = create();
+  const FAMILY = '"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace';
+  const COL = PAL.map(toHex);
+  const COL_HOT = PAL.map((c) => toHex(mix(c, [255, 255, 255], CONFIG.lift)));
+  const KEYIDX = new Uint8Array(128);
+  for (let i = 0; i < PAL.length; i++) KEYIDX[KEYS.charCodeAt(i)] = i;
+  const NB = CONFIG.base.length, HV = CONFIG.hover.length;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ptr = { x: -1e5, y: -1e5 };
+  let visible = true, sig = "";
+  let vw, vh, dpr, cw, ch, cols, rows, src, rnd, heat, atlas, hot;
+  let sceneText = "", sceneColor = "", sceneT = -1, lastT = 0;
+
+  function makeAtlas(colors, glyphs, font) {
+    const cv = document.createElement("canvas");
+    cv.width = PAL.length * glyphs.length * cw; cv.height = ch;
+    const a = cv.getContext("2d");
+    a.font = font; a.textAlign = "center"; a.textBaseline = "middle";
+    for (let k = 0; k < PAL.length; k++) for (let g = 0; g < glyphs.length; g++) {
+      a.fillStyle = colors[k];
+      a.fillText(glyphs[g], (k * glyphs.length + g) * cw + cw / 2, ch / 2);
+    }
+    return cv;
+  }
+
+  function resize(force) {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    const wCss = canvas.clientWidth, hCss = canvas.clientHeight;
+    if (!wCss || !hCss) return;
+    const s2 = [wCss, hCss, dpr].join("|");
+    if (s2 === sig && !force) return;
+    sig = s2;
+    vw = canvas.width = Math.round(wCss * dpr);
+    vh = canvas.height = Math.round(hCss * dpr);
+    const fs = Math.round((CONFIG.fontPx || Math.min(14, Math.max(9, wCss / 110))) * dpr);
+    cw = Math.round(fs * 0.62); ch = Math.round(fs * 1.05);
+    cols = Math.ceil(vw / cw); rows = Math.ceil(vh / ch);
+
+    // جای صحنه روی صفحه (با ZOOM و OFFSET)
+    const cs = Math.max(vw / W, vh / H) * CONFIG.ZOOM;
+    const ox = (vw - W * cs) / 2 + CONFIG.OFFSET_X * W * cs;
+    const oy = (vh - H * cs) / 2 + CONFIG.OFFSET_Y * H * cs;
+    src = new Int32Array(cols * rows); rnd = new Float32Array(cols * rows); heat = new Float32Array(cols * rows);
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const fx = ((c + 0.5) * cw - ox) / cs, fy = ((r + 0.5) * ch - oy) / cs, i = r * cols + c;
+      src[i] = fx < 0 || fy < 0 || fx >= W || fy >= H ? -1 : Math.floor(fy) * (W + 1) + Math.floor(fx);
+      rnd[i] = hash(c, r, 99);
+    }
+
+    const font = `700 ${fs}px ${FAMILY}`;
+    atlas = makeAtlas(COL, CONFIG.base, font);
+    hot = makeAtlas(COL_HOT, CONFIG.hover, font);
+    render(lastT);
+  }
+
+  function render(t) {
+    lastT = t;
+    const tt = reduce ? 12 : t;
+    if (sceneT < 0 || (!reduce && t - sceneT >= 1 / CONFIG.sceneFps)) {
+      const f = frame(tt); sceneText = f.text; sceneColor = f.color; sceneT = t;
+    }
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = "#000";
+    ctx.fillRect(0, 0, vw, vh);
+    const rect = canvas.getBoundingClientRect();
+    const mx = ptr.x < -1e4 ? -1e5 : (ptr.x - rect.left) * dpr;
+    const my = ptr.y < -1e4 ? -1e5 : (ptr.y - rect.top) * dpr;
+    const R = CONFIG.radius * dpr, R2 = R * R, trail = CONFIG.trail;
+
+    let lastA = -1;
+    for (let r = 0; r < rows; r++) {
+      const dy = r * ch + ch / 2 - my;
+      for (let c = 0; c < cols; c++) {
+        const i = r * cols + c, s = src[i];
+        if (s < 0) continue;
+        const rr = rnd[i];
+        let h = heat[i] * trail;
+        const dx = c * cw + cw / 2 - mx, d2 = dx * dx + dy * dy;
+        if (d2 < R2) { const v = Math.min(1, (1 - Math.sqrt(d2) / R) * 2.2); if (v > h) h = v; }
+        heat[i] = h < 0.02 ? 0 : h;
+
+        const bit = Math.floor(rr * 100 + tt * (0.25 + rr * 0.5)) % NB;
+        const k = KEYIDX[sceneColor.charCodeAt(s)];
+        if (h > 0.1 + rr * 0.7) {
+          const sc = 1 + h * CONFIG.pop, w = cw * sc, hh = ch * sc;
+          if (lastA !== 1) { ctx.globalAlpha = 1; lastA = 1; }
+          ctx.drawImage(hot, (k * HV + bit) * cw, 0, cw, ch, c * cw + (cw - w) / 2, r * ch + (ch - hh) / 2, w, hh);
+        } else {
+          const al = Math.min(1, 0.45 + (sceneText.charCodeAt(s) - 0x2581 - 3) * 0.135);
+          if (al !== lastA) { ctx.globalAlpha = al; lastA = al; }
+          ctx.drawImage(atlas, (k * NB + bit) * cw, 0, cw, ch, c * cw, r * ch, cw, ch);
+        }
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  addEventListener("pointermove", (e) => { ptr.x = e.clientX; ptr.y = e.clientY; });
+  addEventListener("pointerup", (e) => { if (e.pointerType === "touch") ptr.x = ptr.y = -1e5; });
+  addEventListener("pointerout", (e) => { if (!e.relatedTarget) ptr.x = ptr.y = -1e5; });
+  new ResizeObserver(() => resize()).observe(stage);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(stage); // وقتی صحنه دیده نمی‌شود، رسم متوقف می‌شود
+  if (document.fonts && document.fonts.load) document.fonts.load('700 16px "JetBrains Mono"').then(() => resize(true)).catch(() => {});
+  resize();
+  const start = performance.now();
+  let prev = 0;
+  const loop = (ts) => {
+    if (visible && ts - prev >= 33) { prev = ts; render((ts - start) / 1000); }
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+})();
+</script>
+<script>
+/* آیکون‌ها از پوشه‌ی imag بارگذاری می‌شوند؛ اگر پیدا نشوند، همان آیکون‌های SVG نمایش داده می‌شوند */
+document.querySelectorAll(".ico img[data-icon]").forEach((img) => {
+  const exts = CONFIG.ICON_EXTS.slice();
+  const next = () => {
+    const ext = exts.shift();
+    if (!ext) { img.remove(); return; }
+    img.src = `${CONFIG.ICON_DIR}/${img.dataset.icon}.${ext}`;
+  };
+  img.onload = () => img.parentElement.classList.add("has-img");
+  img.onerror = next;
+  next();
+});
+/* نوار وضعیت: ساعت، آنلاین/آفلاین و پینگ واقعی */
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const clock = $("clock"), ping = $("ping"), net = $("net"), bar = document.querySelector(".status");
+  let base;                                    // آخرین پینگ واقعی (ms)؛ undefined = هنوز تست نشده، null = ناموفق
+
+  const tick = () => { clock.textContent = new Date().toTimeString().slice(0, 8); };
+  tick(); setInterval(tick, 1000);
+
+  async function hit() {
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 5000), t0 = performance.now();
+    try {
+      await fetch(`${CONFIG.PING_URL}?t=${Date.now()}`, { mode: "no-cors", cache: "no-store", signal: ctl.signal });
+      return performance.now() - t0;
+    } finally { clearTimeout(timer); }
+  }
+
+  async function measure() {
+    try {
+      await hit();                             // اولی فقط اتصال (DNS/TLS) را گرم می‌کند و حساب نمی‌شود
+      base = Math.round(await hit());
+    } catch { base = null; }
+    show();
+  }
+
+  // هر ثانیه: پینگ واقعی ± حداکثر ۲۰ (تا عدد ثابت نماند)
+  function show() {
+    if (base === undefined) { net.textContent = "connecting"; ping.textContent = "--"; return; }
+    const online = base !== null && navigator.onLine !== false;
+    bar.classList.toggle("off", !online);
+    net.textContent = online ? "online" : "offline";
+    ping.textContent = online ? Math.max(1, base + Math.round((Math.random() * 2 - 1) * 20)) : "--";
+  }
+
+  setInterval(show, 1000);
+  measure(); setInterval(measure, CONFIG.PING_EVERY * 1000);
+  addEventListener("online", measure);
+  addEventListener("offline", () => { base = null; show(); });
+})();
+</script>
+</body>
+</html>
