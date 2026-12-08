@@ -1,30 +1,26 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-  <link rel="icon" href="image/icon.ico" type="image/webp">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Darisuh Sn</title>
 <meta name="description" content="My personal page: about me, YouTube, Instagram and Steam.">
+<link rel="icon" type="image/webp" href="imag/icon.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=VT323&family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
 
-
 <style>
-  /* ==========================================================
-     تنظیمات ظاهر (CSS) — این‌ها را راحت عوض کن
-     ========================================================== */
   :root {
-    --accent: #7ee8c9;                  /* رنگ جزئیات ترمینالی */
+    --accent: #7ee8c9;
     --font-body: "JetBrains Mono", "Vazirmatn", ui-monospace, Menlo, Consolas, monospace;
     --font-head: "VT323", "JetBrains Mono", "Vazirmatn", ui-monospace, monospace;
-    --panel-blur: 2px;                 /* شدت بلور پنل‌ها */
-    --panel-tint: rgba(0, 0, 0, .30);   /* تیرگی پشت پنل‌ها (آخرین عدد: 0 تا 1) */
+    --panel-blur: 2px;
+    --panel-tint: rgba(0, 0, 0, .30);
 
-    --vignette-blur: 140px;             /* نرمی حاشیه‌ی سیاه دور صحنه */
-    --vignette-spread: 40px;            /* ضخامت حاشیه‌ی سیاه؛ 0 = بدون حاشیه */
-    --bottom-fade: 24%;                 /* ارتفاع محو شدن پایین صحنه به صفحه‌ی سیاه */
+    --vignette-blur: 140px;
+    --vignette-spread: 40px;
+    --bottom-fade: 24%;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
@@ -41,7 +37,6 @@
   a { color: inherit; text-decoration: none; }
   :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
-  /* ================= Stage: background + panels scroll together ================= */
   .stage {
     position: relative;
     min-height: 100vh;
@@ -50,7 +45,6 @@
     background: #000;
   }
 
-  /* ---- Background ---- */
   .bg { position: absolute; inset: 0; }
   .bg canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 
@@ -69,7 +63,6 @@
     gap: 1.5rem 2rem;
   }
 
-  /* ================= Simple blur panels ================= */
   .panel {
     background: var(--panel-tint);
     -webkit-backdrop-filter: blur(var(--panel-blur));
@@ -80,7 +73,7 @@
   .profile { grid-column: 1; grid-row: 1; display: flex; align-items: center; gap: 1.4rem; padding: 1.4rem 1.6rem; }
   .pic {
     flex: none; width: var(--pic, 138px); height: var(--pic, 138px); border-radius: 50%;
-    background: #222 url("imag/profile.png") center / cover no-repeat;   /* عکس: imag/profile.png */
+    background: #222 url("imag/profile.webp") center / cover no-repeat;
   }
   .who h1 { margin: 0; font: 400 clamp(2.5rem, 5vw, 3.5rem)/1.1 var(--font-head); text-shadow: 0 0 10px rgba(255, 255, 255, .25); }
   .who p { margin: .3rem 0 0; opacity: .9; }
@@ -103,7 +96,6 @@
   .about h2 { margin: 0 0 .8rem; font: 400 2rem/1.2 var(--font-head); }
   .about p { margin: 0 0 1rem; }
 
-  /* ================= Entrance animations ================= */
   @media (prefers-reduced-motion: no-preference) {
     .panel { animation: rise .7s cubic-bezier(.2, .8, .2, 1) both; }
     .profile { animation-delay: .05s; }
@@ -123,21 +115,18 @@
     .pic { width: min(var(--pic, 138px), 104px); height: min(var(--pic, 138px), 104px); }
   }
 
-  /* ---- جای و اندازه‌ی کادر «درباره من» (فقط در صفحه‌ی عریض) ---- */
   @media (min-width: 861px) {
     .about { translate: 228px -28px; width: 811px; height: 230px; min-height: 230px; }
   }
 
-  /* ---- آیکون‌ها از پوشه‌ی imag ---- */
   .ico img { display: none; }
   .ico.has-img { background: none; }
   .ico.has-img img { display: block; width: 100%; height: 100%; object-fit: contain; border-radius: inherit; }
   .ico.has-img svg { display: none; }
 
-  /* ================= تم ASCII / ترمینال ================= */
   ::selection { background: var(--accent); color: #000; }
   body { text-shadow: 0 0 6px rgba(255, 255, 255, .12); }
-  .bg::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0 2px, rgba(0, 0, 0, .22) 2px 3px); } /* خطوط اسکن */
+  .bg::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0) 0 2px, rgba(0, 0, 0, .22) 2px 3px); }
 
   .panel[data-title]::before {
     content: "┤ " attr(data-title) " ├";
@@ -157,7 +146,6 @@
     #o-tagline::after, .status .dot { animation: blink 1.1s steps(1) infinite; }
   }
 
-  /* ---- نوار وضعیت: آنلاین، پینگ، ساعت ---- */
   .status {
     position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; pointer-events: none;
     display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.6rem; padding: .7rem 1rem;
@@ -171,7 +159,6 @@
 
 <main class="stage" id="stage">
 
-  <!-- Background -->
   <div class="bg" aria-hidden="true">
     <canvas id="bg-canvas"></canvas>
   </div>
@@ -211,48 +198,36 @@
   <div class="status">
     <span><i class="dot"></i><span id="net">connecting</span></span>
     <span>ping: <b id="ping">--</b>ms</span>
+    <span>cunt: <b id="visits">--</b></span>
     <span id="clock">00:00:00</span>
   </div>
 </main>
 
 <script>
-  /* ==========================================================
-     تنظیمات پس‌زمینه — این‌ها را عوض کن
-     ========================================================== */
   const CONFIG = {
-    // زوم: 1 = تصویر کل صحنه را می‌پوشاند (cover)
-    //      کمتر از 1 = زوم‌اوت (مثلاً 0.6)    بیشتر از 1 = زوم‌این (مثلاً 1.3)
     ZOOM: 1,
 
-    // جابه‌جایی تصویر. واحد: نسبتی از عرض/ارتفاع خود تصویر
-    // OFFSET_X: مثبت = به راست، منفی = به چپ     (مثلاً 0.1 یعنی ۱۰٪ به راست)
-    // OFFSET_Y: مثبت = به پایین، منفی = به بالا
     OFFSET_X: 0,
     OFFSET_Y: 0,
 
-    // آیکون‌های دکمه‌ها: پوشه و پسوندهایی که امتحان می‌شود (youtube / instagram / steam)
     ICON_DIR: "imag",
-    ICON_EXTS: ["png", "svg", "webp", "jpg", "jpeg"],
+    ICON_EXTS: ["webp"],
 
-    // پینگ نوار پایین: آدرسی که تست می‌شود و فاصله‌ی تست‌ها (ثانیه)
     PING_URL: "https://www.cloudflare.com/cdn-cgi/trace",
     PING_EVERY: 30,
 
-    // کاراکترها
-    base: ["9", "1", "8"],   // کاراکترهای عادی
-    hover: ["s", "n"],  // کاراکترهای زیر ماوس
-    fontPx: 0,          // اندازه‌ی کاراکتر (پیکسل)؛ ۰ یعنی خودکار
+    base: ["9", "1", "8"],
+    hover: ["s", "n"],
+    fontPx: 0,
 
-    // اثر ماوس
-    lift: 0.3,          // روشن‌تر شدن کاراکترهای زیر ماوس (۰ = هیچ، ۱ = سفید)
-    pop: 0.15,          // چقدر زیر ماوس کمی بزرگ‌تر شوند
-    radius: 80,         // شعاع اثر ماوس (پیکسل)
-    trail: 0.94,        // نزدیک‌تر به ۱ = ردِ ماوس ماندگارتر
-    sceneFps: 15        // سرعت به‌روزرسانی خودِ صحنه
+    lift: 0.3,
+    pop: 0.15,
+    radius: 80,
+    trail: 0.94,
+    sceneFps: 15
   };
 
 (() => {
-  /* ===== کتابخانه‌ی کوچک (جایگزین kit.js) ===== */
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, t) => a + (b - a) * t;
   const KEYS = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -273,7 +248,6 @@
     return s / n;
   };
 
-  /* ===== صحنه‌ی برج دریایی ===== */
 const W = 192, H = 108;
 const HX = new Map();
 const hex = (h) => { let v = HX.get(h); if (!v) { v = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); HX.set(h, v); } return v; };
@@ -459,7 +433,6 @@ function create() {
   };
 }
 
-  /* ===== نمایش روی canvas ===== */
   const stage = document.getElementById("stage");
   const canvas = document.getElementById("bg-canvas");
   const ctx = canvas.getContext("2d", { alpha: false });
@@ -501,7 +474,6 @@ function create() {
     cw = Math.round(fs * 0.62); ch = Math.round(fs * 1.05);
     cols = Math.ceil(vw / cw); rows = Math.ceil(vh / ch);
 
-    // جای صحنه روی صفحه (با ZOOM و OFFSET)
     const cs = Math.max(vw / W, vh / H) * CONFIG.ZOOM;
     const ox = (vw - W * cs) / 2 + CONFIG.OFFSET_X * W * cs;
     const oy = (vh - H * cs) / 2 + CONFIG.OFFSET_Y * H * cs;
@@ -564,7 +536,7 @@ function create() {
   addEventListener("pointerup", (e) => { if (e.pointerType === "touch") ptr.x = ptr.y = -1e5; });
   addEventListener("pointerout", (e) => { if (!e.relatedTarget) ptr.x = ptr.y = -1e5; });
   new ResizeObserver(() => resize()).observe(stage);
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(stage); // وقتی صحنه دیده نمی‌شود، رسم متوقف می‌شود
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(stage);
   if (document.fonts && document.fonts.load) document.fonts.load('700 16px "JetBrains Mono"').then(() => resize(true)).catch(() => {});
   resize();
   const start = performance.now();
@@ -577,7 +549,6 @@ function create() {
 })();
 </script>
 <script>
-/* آیکون‌ها از پوشه‌ی imag بارگذاری می‌شوند؛ اگر پیدا نشوند، همان آیکون‌های SVG نمایش داده می‌شوند */
 document.querySelectorAll(".ico img[data-icon]").forEach((img) => {
   const exts = CONFIG.ICON_EXTS.slice();
   const next = () => {
@@ -589,11 +560,10 @@ document.querySelectorAll(".ico img[data-icon]").forEach((img) => {
   img.onerror = next;
   next();
 });
-/* نوار وضعیت: ساعت، آنلاین/آفلاین و پینگ واقعی */
 (() => {
   const $ = (id) => document.getElementById(id);
   const clock = $("clock"), ping = $("ping"), net = $("net"), bar = document.querySelector(".status");
-  let base;                                    // آخرین پینگ واقعی (ms)؛ undefined = هنوز تست نشده، null = ناموفق
+  let base;
 
   const tick = () => { clock.textContent = new Date().toTimeString().slice(0, 8); };
   tick(); setInterval(tick, 1000);
@@ -608,13 +578,12 @@ document.querySelectorAll(".ico img[data-icon]").forEach((img) => {
 
   async function measure() {
     try {
-      await hit();                             // اولی فقط اتصال (DNS/TLS) را گرم می‌کند و حساب نمی‌شود
+      await hit();
       base = Math.round(await hit());
     } catch { base = null; }
     show();
   }
 
-  // هر ثانیه: پینگ واقعی ± حداکثر ۲۰ (تا عدد ثابت نماند)
   function show() {
     if (base === undefined) { net.textContent = "connecting"; ping.textContent = "--"; return; }
     const online = base !== null && navigator.onLine !== false;
@@ -627,6 +596,18 @@ document.querySelectorAll(".ico img[data-icon]").forEach((img) => {
   measure(); setInterval(measure, CONFIG.PING_EVERY * 1000);
   addEventListener("online", measure);
   addEventListener("offline", () => { base = null; show(); });
+})();
+(async () => {
+  const el = document.getElementById("visits");
+  const NS = "darisuhsn-site";
+  let seen = false;
+  try { seen = !!sessionStorage.getItem("counted"); } catch {}
+  try {
+    const r = await fetch(`https://abacus.jasoncameron.dev/${seen ? "get" : "hit"}/${NS}/visits`);
+    const d = await r.json();
+    el.textContent = d.value;
+    try { sessionStorage.setItem("counted", "1"); } catch {}
+  } catch { el.textContent = "--"; }
 })();
 </script>
 </body>
